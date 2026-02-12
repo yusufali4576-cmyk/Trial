@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Akanksha ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  overflow:hidden;
+  background:#111;
+  color:white;
+  text-align:center;
+  transition:0.4s;
+}
+
+.screen{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active{ display:flex; }
+
+button{
+  padding:15px 25px;
+  margin:10px;
+  border:none;
+  border-radius:50px;
+  font-size:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.yes{ background:#00e676; color:white;}
+.no{ background:#ff1744; color:white;}
+
+#gameArea{
+  position:relative;
+  width:100%;
+  height:70vh;
+  overflow:hidden;
+}
+
+.heart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10vh);}
+  to{ transform:translateY(80vh);}
+}
+
+.confetti{
+  position:fixed;
+  font-size:25px;
+  animation:fall linear forwards;
+}
+
+.shake{
+  animation:shake .4s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-10px)}
+50%{transform:translateX(10px)}
+75%{transform:translateX(-10px)}
+100%{transform:translateX(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading" class="screen active">
+<h1 id="loadingText">Initializing Love Protocol ❤️</h1>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen">
+<h1>Akanksha ❤️ Catch 10 Hearts for Musab</h1>
+<div id="gameArea"></div>
+<p id="score">0 / 10</p>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+<h1 id="question"></h1>
+<div id="answers"></div>
+</div>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="screen">
+<h1 id="propText">Akanksha… will you be Musab's Valentine? 💖</h1>
+<div>
+<button class="yes" onclick="accept()">YESSS 💕</button>
+<button class="no" onclick="reject()">No 😢</button>
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success" class="screen">
+<h1 style="font-size:50px">YAY AKANKSHA ❤️</h1>
+<h2>You just made Musab the happiest person alive 🥹</h2>
+<p>Happy Valentine's Day 💘</p>
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll(".screen").forEach(e=>e.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+//////////////////////////////////////////////////
+// LOADING
+//////////////////////////////////////////////////
+
+let loadMsgs=[
+"Initializing Love Protocol ❤️",
+"Scanning Memories 📸",
+"Analyzing Akanksha's Smile 😍",
+"Calculating Compatibility 💘",
+"Final Result Loading..."
+];
+
+let i=0;
+let loader=setInterval(()=>{
+document.getElementById("loadingText").innerText=loadMsgs[i];
+i++;
+if(i==loadMsgs.length){
+clearInterval(loader);
+setTimeout(()=>startGame(),1000);
+}
+},1500);
+
+//////////////////////////////////////////////////
+// GAME
+//////////////////////////////////////////////////
+
+let score=0;
+
+function startGame(){
+show("game");
+
+let spawn=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*90+"vw";
+heart.style.animationDuration=(Math.random()*2+3)+"s";
+
+heart.onclick=()=>{
+score++;
+heart.remove();
+document.getElementById("score").innerText=score+" / 10";
+if(score>=10){
+clearInterval(spawn);
+setTimeout(startQuiz,800);
+}
+};
+
+document.getElementById("gameArea").appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+
+},600);
+}
+
+//////////////////////////////////////////////////
+// QUIZ
+//////////////////////////////////////////////////
+
+let questions=[
+{
+q:"Who is the cutest girl in the world?",
+a:["Akanksha 😍","Obviously Akanksha 😌","Queen Akanksha 👑"]
+},
+{
+q:"Who makes Musab happiest?",
+a:["Akanksha ❤️","Still Akanksha 💖","Only Akanksha 😘"]
+},
+{
+q:"Who stole Musab's heart?",
+a:["Akanksha 💘","Akanksha obviously 💕","Akanksha forever 💞"]
+}
+];
+
+let qi=0;
+
+function startQuiz(){
+show("quiz");
+nextQ();
+}
+
+function nextQ(){
+if(qi>=questions.length){
+show("proposal");
+return;
+}
+let q=questions[qi];
+document.getElementById("question").innerText=q.q;
+let ansHTML="";
+q.a.forEach(opt=>{
+ansHTML+=`<button onclick="qi++;nextQ()">${opt}</button>`;
+});
+document.getElementById("answers").innerHTML=ansHTML;
+}
+
+//////////////////////////////////////////////////
+// DRAMATIC NO BUTTON 😈
+//////////////////////////////////////////////////
+
+let rejectCount=0;
+
+let rejectLines=[
+"Akanksha are you sure? 🥺",
+"Really sure?? 😢",
+"Musab sadness level rising 📈",
+"System Warning: Heartbreak detected 💔",
+"Emergency Protocol Activated 🚨",
+"Chocolate access revoked 🍫❌",
+"Hug privileges suspended 🤨",
+"LAST WARNING ⚠️"
+];
+
+function reject(){
+
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),400);
+
+document.body.style.background="#3b0000";
+
+let emojis=["😭","💔","😢","🥀"];
+for(let i=0;i<20;i++){
+let e=document.createElement("div");
+e.className="confetti";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4000);
+}
+
+if(rejectCount<rejectLines.length){
+document.getElementById("propText").innerText=rejectLines[rejectCount];
+rejectCount++;
+}else{
+document.getElementById("propText").innerText="Error: Only correct answer is YES 😤";
+}
+}
+
+//////////////////////////////////////////////////
+// YES
+//////////////////////////////////////////////////
+
+function accept(){
+show("success");
+confetti();
+}
+
+//////////////////////////////////////////////////
+// CONFETTI
+//////////////////////////////////////////////////
+
+function confetti(){
+for(let i=0;i<150;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML=["🎉","💖","✨","💘"][Math.floor(Math.random()*4)];
+c.style.left=Math.random()*100+"vw";
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+}
+}
+</script>
+
+</body>
+</html>
